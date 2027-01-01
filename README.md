@@ -4,9 +4,9 @@ Interactive Power BI report on 9,994 US retail order lines (2014–2017): where 
 
 ## Download
 
-[**Download the report (.pbix)**](https://github.com/0100eng-ahmed/superstore-profitability-dashboard/raw/main/superstore-profitability.pbix)
+[**Download the report (.pbix)**](https://github.com/0100eng-ahmed/superstore-profitability-dashboard/raw/main/SuperstoreProfitability.pbix)
 
-Open it in [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop). The data is stored inside the file, so no setup or refresh is needed. In Desktop, use **Ctrl + Click** on the navigation buttons.
+Open it in [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop). The data is stored inside the file, so no setup or refresh is needed. The KPI cards use the HTML Content visual from AppSource, so keep an internet connection when opening the report. In Desktop, use **Ctrl + Click** on the navigation buttons.
 
 ## Key findings
 
@@ -33,7 +33,35 @@ Open it in [Power BI Desktop](https://www.microsoft.com/power-platform/products/
 ### Customers & Products
 ![Customers and Products page](images/customers-products.png)
 
-Each page has a side navigator and synced Year, Region, Segment and Category slicers.
+A welcome page links to the four pages, and each page has a side navigator and synced Year, Region, Segment and Category slicers.
+
+| Page | Question it answers |
+|---|---|
+| Overview | How are sales and profit doing? |
+| Profitability | Where do we lose money? |
+| Returns & Shipping | What comes back, and how fast do we ship? |
+| Customers & Products | Who buys, what sells, and what loses money? |
+
+## Built with
+- **Power BI Desktop** for the report and data model
+- **Power Query** for data preparation
+- **DAX** for the measures
+- **HTML Content** visual (Daniel Marsh-Patrick) for the KPI cards
+
+## Data model
+`Orders` (one row per order line) is related to `Date`, `Customer`, `Product` and `Region`. A hidden `Returns` table flags returned orders.
+
+## Data preparation
+
+| Finding | Treatment |
+|---|---|
+| Ship Date stored as an `M0D0YYYY` number | Decoded to the only valid date 0–7 days after the order |
+| 32 Product IDs with more than one name | Name taken from the lowest Row ID |
+| 1 line repeated apart from Row ID | Kept |
+| 1 postal code with two locations | Kept |
+| 7 orders whose ID year differs from the order year | Kept |
+
+Currency is assumed to be USD.
 
 ## Author
 Ahmed Ashraf Mohamed · [LinkedIn](https://www.linkedin.com/in/ahmed-ashraf-mohamed-410236369)
