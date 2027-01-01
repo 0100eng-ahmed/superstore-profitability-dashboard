@@ -1,6 +1,6 @@
 # Superstore Profitability Dashboard
 
-Interactive Power BI report on 9,994 US retail order lines (2014–2017): where the money is made, where it is lost, what gets returned and how fast it ships.
+Interactive Power BI report on 9,994 US retail order lines: where the money is made, where it is lost, what gets returned and how fast it ships.
 
 ## Download
 
